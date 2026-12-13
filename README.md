@@ -26,7 +26,6 @@ files live in a separate private project.
 - [Working on the code](#working-on-the-code)
 - [Contributing](#contributing)
 - [Report a bug or a security issue](#report-a-bug-or-a-security-issue)
-- [License](#license)
 
 ---
 
@@ -269,9 +268,3 @@ By taking part you agree to keep the discussion civil and useful. Attack the cod
 - **Security problem:** do not open a public issue. Contact the maintainer through the GitHub
   profile of this repository and give the steps to reproduce. You get an answer before any public
   write up.
-
-## License
-
-There is no license file in this repository yet, so the default copyright rules apply. Ask the
-maintainer before you reuse the code in another product. A license will be added before that
-changes.
