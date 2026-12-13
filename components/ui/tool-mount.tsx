@@ -54,6 +54,7 @@ const toolViews = {
   "exif-orientation": dynamic(() => import("../tools/exif-orientation"), { loading, ssr: false }),
   "fake-data": dynamic(() => import("../tools/fake-data"), { loading, ssr: false }),
   "favicon-genny": dynamic(() => import("../tools/favicon-genny"), { loading, ssr: false }),
+  "file-converter": dynamic(() => import("../tools/file-converter"), { loading, ssr: false }),
   "file-encrypter": dynamic(() => import("../tools/file-encrypter"), { loading, ssr: false }),
   "find-replace": dynamic(() => import("../tools/find-replace"), { loading, ssr: false }),
   "float-bits": dynamic(() => import("../tools/float-bits"), { loading, ssr: false }),

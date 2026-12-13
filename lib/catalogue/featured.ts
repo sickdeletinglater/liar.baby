@@ -2,6 +2,42 @@ import type { Tool } from "@/lib/tools";
 
 export const featuredTools: Tool[] = [
   {
+    slug: "file-converter",
+    name: "File Converter",
+    seoTitle: "File Converter – Images, Audio, Video and PDF",
+    tagline: "Drop any file and pick a new format.",
+    description:
+      "Drop an image, an audio file, a video or a PDF. The tool reads the file type, offers the formats that fit, and converts on your device. Images become PNG, JPG, WebP or AVIF, audio becomes WAV, video becomes GIF, and PDF pages become images.",
+    category: "files",
+    keywords: [
+      "file converter",
+      "convert a file",
+      "mp3 to wav",
+      "mp4 to gif",
+      "pdf to png",
+      "image converter",
+      "any file converter",
+    ],
+    faq: [
+      {
+        q: "Which files does it take?",
+        a: "Images, audio, video and PDF. The tool reads the type from the file, so you do not pick a converter first.",
+      },
+      {
+        q: "Which formats can I get?",
+        a: "Images: PNG, JPG, WebP and AVIF when the browser can write it. Audio: WAV. Video: GIF. PDF: PNG or JPG pages.",
+      },
+      {
+        q: "Is my file uploaded?",
+        a: "No. The conversion runs in the tab. Your file stays on this device.",
+      },
+      {
+        q: "Why is a long video slow to turn into a GIF?",
+        a: "Each frame is drawn and encoded in the tab, and the tool caps a GIF at 120 frames. Lower the frame rate or the width for a faster run.",
+      },
+    ],
+  },
+  {
     slug: "background-remover",
     name: "Background Remover",
     seoTitle: "Background Remover – AI Transparent PNG",

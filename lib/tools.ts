@@ -4,6 +4,7 @@ export type ToolCategory =
   | "image"
   | "audio"
   | "video"
+  | "files"
   | "text"
   | "developer"
   | "security"
@@ -30,6 +31,7 @@ export const categories: { id: ToolCategory; label: string }[] = [
   { id: "image", label: "images" },
   { id: "audio", label: "audio" },
   { id: "video", label: "video" },
+  { id: "files", label: "files" },
   { id: "text", label: "text" },
   { id: "developer", label: "developer" },
   { id: "security", label: "security" },
