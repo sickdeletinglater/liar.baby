@@ -7,7 +7,7 @@ export const featuredTools: Tool[] = [
     seoTitle: "File Converter – Images, Audio, Video and PDF",
     tagline: "Drop any file and pick a new format.",
     description:
-      "Drop an image, an audio file, a video or a PDF. The tool reads the file type, offers the formats that fit, and converts on your device. Images become PNG, JPG, WebP or AVIF, audio becomes MP3 or WAV, video becomes GIF, and PDF pages become images.",
+      "Drop any file. The tool reads the type, offers every format that fits, and converts on your device. Images become PNG, JPG, WebP or AVIF, audio becomes MP3 or WAV, video becomes GIF, PDF pages become images, and text files become TXT, MD or HTML. The format the file already has is left out of the list.",
     category: "files",
     also: ["image", "audio", "video"],
     keywords: [
@@ -27,7 +27,7 @@ export const featuredTools: Tool[] = [
       },
       {
         q: "Which formats can I get?",
-        a: "Images: PNG, JPG, WebP and AVIF when the browser can write it. Audio: MP3 at 128, 192 or 320 kbps, and WAV. Video: GIF. PDF: PNG or JPG pages.",
+        a: "Images: PNG, JPG, WebP and AVIF when the browser can write it. Audio: MP3 at 128, 192 or 320 kbps, and WAV. Video: GIF. PDF: PNG or JPG pages. Text: TXT, MD or HTML. The source format is never offered, so an MP3 cannot become an MP3.",
       },
       {
         q: "Is my file uploaded?",
@@ -74,36 +74,6 @@ export const featuredTools: Tool[] = [
     ],
   },
   {
-    slug: "image-converter",
-    name: "Image Converter",
-    seoTitle: "Image Converter – PNG, JPG, WebP and AVIF",
-    tagline: "Convert images between PNG, JPG, WebP and AVIF.",
-    description:
-      "Convert PNG, JPG, WebP and AVIF images. Set quality and size, rename files and download the results.",
-    category: "image",
-    keywords: [
-      "image converter",
-      "png to jpg",
-      "jpg to webp",
-      "webp converter",
-      "convert image online",
-    ],
-    faq: [
-      {
-        q: "Which formats can I convert to?",
-        a: "PNG, JPG, WebP and AVIF. AVIF only shows up if your browser can encode it.",
-      },
-      {
-        q: "Does conversion change the image size?",
-        a: "JPG and WebP lose detail at low quality, so files shrink. PNG is lossless and often comes out bigger than the source.",
-      },
-      {
-        q: "Can I only rename a file?",
-        a: "Yes. Pick Keep original, change the name, and it saves again without a new encode.",
-      },
-    ],
-  },
-  {
     slug: "image-compressor",
     name: "Image Compressor",
     seoTitle: "Image Compressor and Resizer – Reduce Image Size",
@@ -111,6 +81,7 @@ export const featuredTools: Tool[] = [
     description:
       "Compress and resize JPG, PNG and WebP images. Compare the original and new file size, then download the smaller file.",
     category: "image",
+    also: ["files"],
     keywords: [
       "image compressor",
       "compress image",
@@ -658,18 +629,21 @@ export const featuredTools: Tool[] = [
   },
   {
     slug: "metadata-changer",
-    name: "File Metadata Changer",
-    seoTitle: "File Metadata Changer – Edit Images, Audio and PDF Tags",
-    tagline: "Edit image, audio and PDF metadata.",
+    name: "Metadata Changer",
+    seoTitle: "Metadata Changer – Edit or Remove Tags in Images, Audio and PDFs",
+    tagline: "Edit or remove the metadata in a file.",
     description:
-      "Change title, artist, album, cover art, description, author, copyright and other tags in JPG, PNG, PDF, MP3, FLAC and WAV files. Image pixels, audio and PDF pages stay in place.",
-    category: "image",
+      "Read and change title, artist, album, cover art, description, author, copyright and other tags in JPG, PNG, PDF, MP3, FLAC and WAV files. One button removes every tag at once. Image pixels, audio and PDF pages stay in place.",
+    category: "files",
+    also: ["image", "audio", "pdf"],
     keywords: [
       "metadata changer",
+      "metadata editor",
+      "remove metadata",
       "exif editor",
+      "remove exif",
       "png metadata",
       "jpg metadata",
-      "image metadata",
       "mp3 metadata",
       "flac metadata",
       "audio tags",
@@ -679,11 +653,15 @@ export const featuredTools: Tool[] = [
     faq: [
       {
         q: "Which files can I change?",
-        a: "JPG, PNG, PDF, MP3, FLAC and WAV. Formats with no supported metadata editor are left unchanged.",
+        a: "JPG, PNG, PDF, MP3, FLAC and WAV. These are the formats that hold editable tags and that the browser can rewrite safely.",
+      },
+      {
+        q: "Can I remove every tag at once?",
+        a: "Yes. Remove all metadata clears the tag fields, drops the cover art and strips EXIF, GPS, XMP and text blocks from images. The pixels, audio and PDF pages are copied unchanged.",
       },
       {
         q: "Does it change the image or audio?",
-        a: "No. It changes the metadata block. Image pixels, audio and PDF pages stay in place.",
+        a: "No. It changes the metadata block only. Image pixels, audio and PDF pages stay in place.",
       },
       {
         q: "Can I change cover art?",

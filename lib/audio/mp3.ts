@@ -1,5 +1,3 @@
-/** Encode a decoded AudioBuffer as MP3 with lamejs, in chunks so the page stays responsive. */
-
 type Encoder = {
   encodeBuffer: (left: Int16Array, right?: Int16Array) => Uint8Array;
   flush: () => Uint8Array;
@@ -7,7 +5,6 @@ type Encoder = {
 
 const RATES = [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000];
 
-/** The encoder takes mono or stereo at a common rate, so re-render anything else. */
 async function normalise(buffer: AudioBuffer): Promise<AudioBuffer> {
   const channels = Math.min(2, buffer.numberOfChannels);
   if (channels === buffer.numberOfChannels && RATES.includes(buffer.sampleRate)) return buffer;

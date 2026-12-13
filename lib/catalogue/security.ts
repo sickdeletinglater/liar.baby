@@ -100,6 +100,7 @@ export const securityTools: Tool[] = [
     description:
       "Encrypt any file with a passphrase using the age format. Decrypt age files with the same passphrase. Suitable for backups and for files you send by mail.",
     category: "security",
+    also: ["files"],
     keywords: [
       "file encryption",
       "encrypt file",

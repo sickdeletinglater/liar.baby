@@ -39,6 +39,7 @@ export const videoTools: Tool[] = [
     description:
       "Reduce a video's file size with a resolution cap and a bitrate preset. The video is re-recorded to WebM at the new resolution, then saved as a download.",
     category: "video",
+    also: ["files"],
     keywords: [
       "video compressor",
       "compress video",

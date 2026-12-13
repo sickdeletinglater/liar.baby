@@ -12,6 +12,7 @@ import { useVideoSource } from "@/lib/video/source";
 import {
   detectKind,
   KIND_LABEL,
+  sourceExtension,
   targetsFor,
   type FileKind,
   type Target,
@@ -52,7 +53,7 @@ function KindIcon({ kind, className }: { kind: FileKind; className?: string }) {
           <path d="m10 9 5 3-5 3z" />
         </>
       ) : null}
-      {kind === "pdf" || kind === "other" ? (
+      {kind === "pdf" || kind === "text" || kind === "other" ? (
         <>
           <path d="M7 3h7l4 4v14H7z" />
           <path d="M14 3v4h4" />
@@ -62,20 +63,37 @@ function KindIcon({ kind, className }: { kind: FileKind; className?: string }) {
   );
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function plainText(value: string, ext: string): string {
+  if (ext !== "html") return value;
+  const doc = new DOMParser().parseFromString(value, "text/html");
+  return doc.body?.textContent ?? value;
+}
+
 export default function FileConverter() {
   const { source, meta, videoRef, load, clear: clearSource, readMeta } = useVideoSource();
   const [file, setFile] = useState<File | null>(null);
   const [kind, setKind] = useState<FileKind | null>(null);
+  const [ext, setExt] = useState("");
   const [avif, setAvif] = useState(false);
   const [targets, setTargets] = useState<Target[]>([]);
   const [target, setTarget] = useState("");
   const [quality, setQuality] = useState(0.9);
+  const [maxWidth, setMaxWidth] = useState(0);
   const [bitrate, setBitrate] = useState(192);
   const [fps, setFps] = useState(10);
   const [width, setWidth] = useState(480);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
+  const [textPreview, setTextPreview] = useState("");
   const [previewUrl, setPreviewUrl] = useState("");
   const [error, setError] = useState("");
 
@@ -96,17 +114,19 @@ export default function FileConverter() {
     if (previewRef.current) URL.revokeObjectURL(previewRef.current);
     previewRef.current = "";
     setPreviewUrl("");
+    setTextPreview("");
   }
 
   function choose(files: File[]) {
     const next = files[0];
     if (!next) return;
     const detected = detectKind(next);
-    const list = targetsFor(detected, avif);
+    const source = sourceExtension(next);
     setFile(next);
     setKind(detected);
-    setTargets(list);
-    setTarget(list[0]?.id ?? "");
+    setExt(source);
+    setTargets(targetsFor(detected, avif, source));
+    setTarget(targetsFor(detected, avif, source)[0]?.id ?? "");
     setResult(null);
     setError("");
     setProgress(0);
@@ -118,6 +138,7 @@ export default function FileConverter() {
   function reset() {
     setFile(null);
     setKind(null);
+    setExt("");
     setTargets([]);
     setTarget("");
     setResult(null);
@@ -129,7 +150,7 @@ export default function FileConverter() {
 
   async function convertImage(input: File, chosen: Target): Promise<Result> {
     const bitmap = await decodeImage(input);
-    const canvas = canvasFrom(bitmap);
+    const canvas = canvasFrom(bitmap, maxWidth > 0 ? maxWidth : Infinity);
     let out = canvas;
 
     if (chosen.mime === "image/jpeg") {
@@ -186,6 +207,20 @@ export default function FileConverter() {
       blob: gif.blob,
       name: `${baseName(file.name)}.gif`,
       detail: `${gif.frames} frames · ${gif.width}×${gif.height}`,
+    };
+  }
+
+  async function convertText(input: File, chosen: Target): Promise<Result> {
+    if (input.size > 20 * 1024 * 1024) throw new Error("Choose a text file smaller than 20 MB.");
+    const plain = plainText(await input.text(), ext);
+    const body =
+      chosen.id === "html"
+        ? `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>${escapeHtml(baseName(input.name))}</title>\n</head>\n<body>\n<pre>${escapeHtml(plain)}</pre>\n</body>\n</html>\n`
+        : plain;
+    return {
+      blob: new Blob([body], { type: chosen.mime ?? "text/plain" }),
+      name: `${baseName(input.name)}.${chosen.ext}`,
+      detail: `${plain.length.toLocaleString()} characters`,
     };
   }
 
@@ -254,11 +289,16 @@ export default function FileConverter() {
       if (kind === "image") output = await convertImage(file, chosen);
       else if (kind === "audio") output = await convertAudio(file, chosen);
       else if (kind === "video") output = await convertVideo();
+      else if (kind === "text") output = await convertText(file, chosen);
       else output = await convertPdf(file, chosen);
 
-      const url = URL.createObjectURL(output.blob);
-      previewRef.current = url;
-      setPreviewUrl(url);
+      if (kind === "text") {
+        setTextPreview((await output.blob.text()).slice(0, 800));
+      } else {
+        const url = URL.createObjectURL(output.blob);
+        previewRef.current = url;
+        setPreviewUrl(url);
+      }
       setResult(output);
       setProgress(1);
     } catch (cause) {
@@ -272,7 +312,11 @@ export default function FileConverter() {
   const chosen = targets.find((item) => item.id === target);
   const percent = Math.round(progress * 100);
   const needsQuality = (kind === "image" || kind === "pdf") && target !== "png";
-  const hasOptions = needsQuality || (kind === "audio" && target === "mp3") || kind === "video";
+  const hasOptions =
+    needsQuality ||
+    kind === "image" ||
+    (kind === "audio" && target === "mp3") ||
+    kind === "video";
 
   return (
     <div className="card p-5 sm:p-6">
@@ -280,7 +324,7 @@ export default function FileConverter() {
         compact={Boolean(file)}
         onFiles={choose}
         title="Drop any file here"
-        hint="Images, audio, video and PDF. The type is detected for you."
+        hint="Images, audio, video, PDF and text. The type is detected for you."
       />
 
       {file && kind ? (
@@ -400,6 +444,20 @@ export default function FileConverter() {
                     </Field>
                   ) : null}
 
+                  {kind === "image" ? (
+                    <Field label="Max width" hint="0 = original">
+                      <input
+                        type="number"
+                        className="field mt-1"
+                        min={0}
+                        step={100}
+                        value={maxWidth}
+                        disabled={busy}
+                        onChange={(event) => setMaxWidth(Math.max(0, Number(event.target.value)))}
+                      />
+                    </Field>
+                  ) : null}
+
                   {needsQuality ? (
                     <Slider
                       label="Quality"
@@ -482,6 +540,11 @@ export default function FileConverter() {
                       ) : null}
                     </div>
                   ) : null}
+                  {textPreview ? (
+                    <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words border-b border-line p-3 font-mono text-[11px] leading-relaxed text-ink/90">
+                      {textPreview}
+                    </pre>
+                  ) : null}
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line p-3">
                     <div className="min-w-0">
                       <p className="truncate text-[13px] font-medium text-ink">{result.name}</p>
@@ -502,7 +565,10 @@ export default function FileConverter() {
             </>
           ) : (
             <div className="mt-4">
-              <Note>This file type has no conversion here. Try an image, a video, an audio file or a PDF.</Note>
+              <Note>
+                A .{ext || "file"} file already is the best format for this tool, so there is
+                nothing to convert. Try another file type.
+              </Note>
             </div>
           )}
         </>

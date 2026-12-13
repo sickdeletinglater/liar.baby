@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { DropZone, Note, Stats } from "@/components/ui";
 import { readAudio, writeAudio } from "@/lib/audio/metadata";
+import { stripMetadata } from "@/lib/image/metadata";
 import { readPdf, writePdf } from "@/lib/pdf/metadata";
 import { baseName, downloadBlob, formatBytes } from "@/lib/utils";
 import { audioFields, fieldsToAudio } from "./metadata/audio";
@@ -121,6 +122,38 @@ export default function MetadataChanger() {
     setError("");
   }
 
+  async function removeAll() {
+    if (!loaded) return;
+    setBusy(true);
+    setError("");
+    setSaved("");
+    try {
+      const bytes = new Uint8Array(await loaded.file.arrayBuffer());
+      let blob: Blob;
+      if (loaded.kind === "jpeg" || loaded.kind === "png") {
+        const stripped = stripMetadata(bytes, true);
+        blob = new Blob([stripped.data as BlobPart], { type: FORMATS[loaded.kind].mime });
+      } else if (loaded.kind === "pdf") {
+        const output = await writePdf(bytes, fieldsToPdf(EMPTY));
+        blob = new Blob([output as BlobPart], { type: FORMATS.pdf.mime });
+      } else {
+        const output = writeAudio(loaded.kind, bytes, fieldsToAudio(EMPTY, null));
+        blob = new Blob([output as BlobPart], { type: FORMATS[loaded.kind].mime });
+      }
+      downloadBlob(
+        blob,
+        `${baseName(loaded.file.name)}-clean.${FORMATS[loaded.kind].extension}`,
+      );
+      setFields({ ...EMPTY });
+      setCover(null);
+      setSaved("All metadata removed.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "The metadata could not be removed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function apply() {
     if (!loaded) return;
     setBusy(true);
@@ -221,11 +254,14 @@ export default function MetadataChanger() {
 
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn btn-primary" onClick={apply} disabled={busy}>
-              {busy ? "Applying…" : "Save"}
+              {busy ? "Applying…" : "Save tags"}
+            </button>
+            <button type="button" className="btn" onClick={removeAll} disabled={busy}>
+              Remove all metadata
             </button>
             <button
               type="button"
-              className="btn"
+              className="btn btn-ghost"
               onClick={() => {
                 setFields({ ...EMPTY });
                 setSaved("");

@@ -1,6 +1,4 @@
-/** Read a file's kind from its MIME type, then from its extension as a fallback. */
-
-export type FileKind = "image" | "audio" | "video" | "pdf" | "other";
+export type FileKind = "image" | "audio" | "video" | "pdf" | "text" | "other";
 
 export type Target = {
   id: string;
@@ -18,6 +16,7 @@ const BY_EXTENSION: Record<string, FileKind> = {
   gif: "image",
   avif: "image",
   bmp: "image",
+  ico: "image",
   tif: "image",
   tiff: "image",
   heic: "image",
@@ -31,6 +30,7 @@ const BY_EXTENSION: Record<string, FileKind> = {
   flac: "audio",
   opus: "audio",
   aiff: "audio",
+  caf: "audio",
   mp4: "video",
   m4v: "video",
   webm: "video",
@@ -38,6 +38,30 @@ const BY_EXTENSION: Record<string, FileKind> = {
   avi: "video",
   mkv: "video",
   pdf: "pdf",
+  txt: "text",
+  text: "text",
+  md: "text",
+  markdown: "text",
+  html: "text",
+  htm: "text",
+  csv: "text",
+  tsv: "text",
+  json: "text",
+  xml: "text",
+  yaml: "text",
+  yml: "text",
+  log: "text",
+  ini: "text",
+  srt: "text",
+  vtt: "text",
+};
+
+const ALIASES: Record<string, string> = {
+  jpeg: "jpg",
+  tif: "tiff",
+  markdown: "md",
+  htm: "html",
+  yaml: "yml",
 };
 
 export const KIND_LABEL: Record<FileKind, string> = {
@@ -45,8 +69,14 @@ export const KIND_LABEL: Record<FileKind, string> = {
   audio: "audio",
   video: "video",
   pdf: "PDF",
+  text: "text",
   other: "other file",
 };
+
+export function sourceExtension(file: File): string {
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+  return ALIASES[ext] ?? ext;
+}
 
 export function detectKind(file: File): FileKind {
   const type = (file.type || "").toLowerCase();
@@ -54,42 +84,57 @@ export function detectKind(file: File): FileKind {
   if (type.startsWith("image/")) return "image";
   if (type.startsWith("audio/")) return "audio";
   if (type.startsWith("video/")) return "video";
+  if (
+    type.startsWith("text/") ||
+    type === "application/json" ||
+    type === "application/xml" ||
+    type === "application/x-yaml"
+  ) {
+    return "text";
+  }
 
-  const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
-  return BY_EXTENSION[extension] ?? "other";
+  return BY_EXTENSION[sourceExtension(file)] ?? "other";
 }
 
-/** The formats a kind can become in this browser. */
-export function targetsFor(kind: FileKind, canAvif: boolean): Target[] {
+export function targetsFor(kind: FileKind, canAvif: boolean, source: string): Target[] {
+  const list: Target[] = [];
+
   if (kind === "image") {
-    const list: Target[] = [
+    list.push(
       { id: "png", label: "PNG", ext: "png", mime: "image/png", note: "Lossless, keeps transparency" },
       { id: "jpeg", label: "JPG", ext: "jpg", mime: "image/jpeg", note: "Small photos, no transparency" },
       { id: "webp", label: "WebP", ext: "webp", mime: "image/webp", note: "Small files, wide support" },
-    ];
+    );
     if (canAvif) {
       list.push({ id: "avif", label: "AVIF", ext: "avif", mime: "image/avif", note: "Smallest files, newer browsers" });
     }
-    return list;
   }
 
   if (kind === "audio") {
-    return [
+    list.push(
       { id: "mp3", label: "MP3", ext: "mp3", mime: "audio/mpeg", note: "Small, plays everywhere" },
       { id: "wav", label: "WAV", ext: "wav", mime: "audio/wav", note: "Lossless, big files" },
-    ];
+    );
   }
 
   if (kind === "video") {
-    return [{ id: "gif", label: "GIF", ext: "gif", note: "Silent loop, no player needed" }];
+    list.push({ id: "gif", label: "GIF", ext: "gif", mime: "image/gif", note: "Silent loop, no player needed" });
   }
 
   if (kind === "pdf") {
-    return [
+    list.push(
       { id: "png", label: "PNG pages", ext: "png", mime: "image/png", note: "Sharp pages, one file per page" },
       { id: "jpeg", label: "JPG pages", ext: "jpg", mime: "image/jpeg", note: "Smaller pages, one file per page" },
-    ];
+    );
   }
 
-  return [];
+  if (kind === "text") {
+    list.push(
+      { id: "txt", label: "TXT", ext: "txt", mime: "text/plain", note: "Plain text, tags removed" },
+      { id: "md", label: "MD", ext: "md", mime: "text/markdown", note: "Markdown text file" },
+      { id: "html", label: "HTML", ext: "html", mime: "text/html", note: "Web page with the text inside" },
+    );
+  }
+
+  return list.filter((target) => target.ext !== source);
 }

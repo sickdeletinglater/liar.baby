@@ -380,30 +380,6 @@ export const imageTools: Tool[] = [
     ],
   },
   {
-    slug: "metadata-stripper",
-    name: "Metadata Stripper",
-    seoTitle: "Metadata Stripper – Remove EXIF from JPG and PNG",
-    tagline: "Remove hidden data from an image.",
-    description:
-      "Strip EXIF, GPS, XMP, IPTC and text metadata from JPG and PNG files without re-encoding the pixels. Review what was found, keep the colour profile if you want, and download the clean file.",
-    category: "image",
-    keywords: ["metadata stripper", "remove exif", "remove gps", "strip metadata", "png metadata"],
-    faq: [
-      {
-        q: "Does it change the image?",
-        a: "No. The pixel data is copied as-is. Only metadata blocks and chunks are removed.",
-      },
-      {
-        q: "Why did my photo rotate?",
-        a: "EXIF can hold an orientation flag. That flag is metadata, so it is removed with the rest. Some viewers may then show the pixels unrotated.",
-      },
-      {
-        q: "Can I keep the colour profile?",
-        a: "Yes. Leave Keep the colour profile on to keep the ICC block.",
-      },
-    ],
-  },
-  {
     slug: "paste-image",
     name: "Paste Image",
     seoTitle: "Paste Image – Save a Clipboard Image",

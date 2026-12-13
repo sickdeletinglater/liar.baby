@@ -20,10 +20,6 @@ function Chevron({ direction }: { direction: -1 | 1 }) {
   );
 }
 
-/**
- * A one-line row of pills with a scroll button on each side. The buttons keep
- * their space when they are not needed, so the row does not jump.
- */
 export function PillScroller({ children, className }: { children: ReactNode; className?: string }) {
   const row = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: false, end: false });

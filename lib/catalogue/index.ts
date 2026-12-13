@@ -1,5 +1,6 @@
 import type { Tool } from "@/lib/tools";
 import { featuredTools } from "./featured";
+import { filesTools } from "./files";
 import { imageTools } from "./image";
 import { audioTools } from "./audio";
 import { videoTools } from "./video";
@@ -16,6 +17,7 @@ import { nerdTools } from "./nerd";
 
 export const catalogueTools: Tool[] = [
   ...featuredTools,
+  ...filesTools,
   ...imageTools,
   ...audioTools,
   ...videoTools,
