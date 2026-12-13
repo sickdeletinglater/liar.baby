@@ -1,8 +1,9 @@
 import { JsonLd } from "@/components/ui/json-ld";
+import { PillScroller } from "@/components/ui/kind-pills";
 import { ToolCard } from "@/components/ui/tool-card";
 import { ToolMount } from "@/components/ui/tool-mount";
 import { toolJsonLd, toolMetadata } from "@/lib/seo";
-import { categories, getTool, tools } from "@/lib/tools";
+import { categories, categoryCounts, getTool, inCategory, tools } from "@/lib/tools";
 import { displayName, displayTagline } from "@/lib/utils";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -30,10 +31,11 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   if (!tool) notFound();
 
   const index = tools.findIndex((item) => item.slug === tool.slug);
+  const kinds = [tool.category, ...(tool.also ?? [])];
   const sameCategory = tools.filter(
-    (item) => item.category === tool.category && item.slug !== tool.slug,
+    (item) => item.slug !== tool.slug && kinds.some((kind) => inCategory(item, kind)),
   );
-  const others = tools.filter((item) => item.category !== tool.category);
+  const others = tools.filter((item) => !kinds.some((kind) => inCategory(item, kind)));
   const offset = others.length ? (index * 3) % others.length : 0;
   const rotated = [...others.slice(offset), ...others.slice(0, offset)];
   const related = [...sameCategory.slice(0, 2), ...rotated.slice(0, 2)];
@@ -60,26 +62,35 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             <span className="text-ink">{displayName(tool.name)}</span>
           </nav>
 
-          <header className="clay mt-2 rounded-[26px] p-5 sm:p-7">
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-              <div className="min-w-0">
-                <span className="chip">{kindLabel}</span>
-                <h1 className="mt-3 text-[clamp(1.9rem,4vw,2.8rem)] leading-[1.02] text-ink">
-                  {displayName(tool.name)}
-                </h1>
-                <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-muted">
-                  {displayTagline(tool.tagline)}
-                </p>
-              </div>
+          <nav aria-label="Tool kinds" className="mt-2">
+            <PillScroller>
+              <Link href="/tools" className="pill shrink-0 px-3.5">
+                All
+                <span className="pill-count">{tools.length}</span>
+              </Link>
+              {categories.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/tools?kind=${item.id}`}
+                  aria-pressed={inCategory(tool, item.id)}
+                  className="pill shrink-0 px-3.5"
+                >
+                  {item.label}
+                  <span className="pill-count">{categoryCounts.get(item.id) ?? 0}</span>
+                </Link>
+              ))}
+            </PillScroller>
+          </nav>
 
-              <div className="flex flex-wrap gap-2">
-                <Link href={`/tools?kind=${tool.category}`} className="btn text-[13px]">
-                  More {kindLabel.toLowerCase()}
-                </Link>
-                <Link href="/tools" className="btn text-[13px]">
-                  All tools
-                </Link>
-              </div>
+          <header className="clay mt-2 rounded-[26px] p-5 sm:p-7">
+            <div className="min-w-0">
+              <span className="chip">{kindLabel}</span>
+              <h1 className="mt-3 text-[clamp(1.9rem,4vw,2.8rem)] leading-[1.02] text-ink">
+                {displayName(tool.name)}
+              </h1>
+              <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-muted">
+                {displayTagline(tool.tagline)}
+              </p>
             </div>
           </header>
 

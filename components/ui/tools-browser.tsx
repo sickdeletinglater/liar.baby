@@ -2,8 +2,15 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { PillScroller } from "@/components/ui/kind-pills";
 import { ToolCard } from "@/components/ui/tool-card";
-import { categories, type Tool, type ToolCategory } from "@/lib/tools";
+import {
+  categories,
+  categoryCounts,
+  inCategory,
+  type Tool,
+  type ToolCategory,
+} from "@/lib/tools";
 
 function isKind(value: string | null): value is ToolCategory {
   return categories.some((item) => item.id === value);
@@ -19,20 +26,17 @@ export function ToolsBrowser({ tools }: { tools: Tool[] }) {
     setKind(isKind(kindParam) ? kindParam : null);
   }, [kindParam]);
 
-  const counts = useMemo(() => {
-    const map = new Map<ToolCategory, number>();
-    for (const tool of tools) map.set(tool.category, (map.get(tool.category) ?? 0) + 1);
-    return map;
-  }, [tools]);
-
   const term = query.trim().toLowerCase();
   const shown = useMemo(
     () =>
       tools.filter((tool) => {
-        if (kind && tool.category !== kind) return false;
+        if (kind && !inCategory(tool, kind)) return false;
         if (!term) return true;
-        const label = categories.find((item) => item.id === tool.category)?.label ?? "";
-        return [tool.name, tool.tagline, label].join(" ").toLowerCase().includes(term);
+        const labels = categories
+          .filter((item) => inCategory(tool, item.id))
+          .map((item) => item.label)
+          .join(" ");
+        return [tool.name, tool.tagline, labels].join(" ").toLowerCase().includes(term);
       }),
     [kind, term, tools],
   );
@@ -87,7 +91,7 @@ export function ToolsBrowser({ tools }: { tools: Tool[] }) {
             ) : null}
           </div>
 
-          <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5">
+          <PillScroller className="-mx-1 min-w-0 xl:flex-1">
             <button
               type="button"
               className="pill shrink-0 px-3.5"
@@ -106,11 +110,10 @@ export function ToolsBrowser({ tools }: { tools: Tool[] }) {
                 onClick={() => setKind(kind === item.id ? null : item.id)}
               >
                 {item.label}
-                <span className="pill-count">{counts.get(item.id) ?? 0}</span>
+                <span className="pill-count">{categoryCounts.get(item.id) ?? 0}</span>
               </button>
             ))}
-          </div>
-
+          </PillScroller>
         </div>
       </div>
 

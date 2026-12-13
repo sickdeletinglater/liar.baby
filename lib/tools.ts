@@ -23,6 +23,8 @@ export type Tool = {
   tagline: string;
   description: string;
   category: ToolCategory;
+  /** Extra kinds this tool also answers to, such as a converter for images and audio. */
+  also?: ToolCategory[];
   keywords: string[];
   faq: { q: string; a: string }[];
 };
@@ -47,6 +49,15 @@ export const categories: { id: ToolCategory; label: string }[] = [
 export const tools: Tool[] = catalogueTools;
 
 export type ToolSummary = Pick<Tool, "slug" | "name" | "tagline" | "category">;
+
+export function inCategory(tool: Tool, kind: ToolCategory): boolean {
+  return tool.category === kind || (tool.also?.includes(kind) ?? false);
+}
+
+/** How many tools each kind holds. A tool with more than one kind counts in each. */
+export const categoryCounts: Map<ToolCategory, number> = new Map(
+  categories.map((item) => [item.id, tools.filter((tool) => inCategory(tool, item.id)).length]),
+);
 
 export const toolSummaries: ToolSummary[] = tools.map(({ slug, name, tagline, category }) => ({
   slug,

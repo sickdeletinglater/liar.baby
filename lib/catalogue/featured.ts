@@ -9,6 +9,7 @@ export const featuredTools: Tool[] = [
     description:
       "Drop an image, an audio file, a video or a PDF. The tool reads the file type, offers the formats that fit, and converts on your device. Images become PNG, JPG, WebP or AVIF, audio becomes MP3 or WAV, video becomes GIF, and PDF pages become images.",
     category: "files",
+    also: ["image", "audio", "video"],
     keywords: [
       "file converter",
       "convert a file",
