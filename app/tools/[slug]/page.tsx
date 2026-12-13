@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/ui/json-ld";
 import { PillScroller } from "@/components/ui/kind-pills";
+import { ShareEmbed } from "@/components/ui/share-embed";
 import { ToolCard } from "@/components/ui/tool-card";
 import { ToolMount } from "@/components/ui/tool-mount";
 import { toolJsonLd, toolMetadata } from "@/lib/seo";
@@ -91,6 +92,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-muted">
                 {displayTagline(tool.tagline)}
               </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <ShareEmbed slug={tool.slug} name={displayName(tool.name)} />
+              </div>
             </div>
           </header>
 
