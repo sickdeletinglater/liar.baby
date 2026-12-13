@@ -1,0 +1,58 @@
+import { catalogueTools } from "./catalogue";
+
+export type ToolCategory =
+  | "image"
+  | "audio"
+  | "video"
+  | "text"
+  | "developer"
+  | "security"
+  | "color"
+  | "calculator"
+  | "pdf"
+  | "social"
+  | "print"
+  | "typography"
+  | "nerd";
+
+export type Tool = {
+  slug: string;
+  name: string;
+  seoTitle: string;
+  tagline: string;
+  description: string;
+  category: ToolCategory;
+  keywords: string[];
+  faq: { q: string; a: string }[];
+};
+
+export const categories: { id: ToolCategory; label: string }[] = [
+  { id: "image", label: "images" },
+  { id: "audio", label: "audio" },
+  { id: "video", label: "video" },
+  { id: "text", label: "text" },
+  { id: "developer", label: "developer" },
+  { id: "security", label: "security" },
+  { id: "color", label: "colour" },
+  { id: "calculator", label: "calculators" },
+  { id: "pdf", label: "pdf" },
+  { id: "social", label: "social" },
+  { id: "print", label: "print" },
+  { id: "typography", label: "typography" },
+  { id: "nerd", label: "nerd" },
+];
+
+export const tools: Tool[] = catalogueTools;
+
+export type ToolSummary = Pick<Tool, "slug" | "name" | "tagline" | "category">;
+
+export const toolSummaries: ToolSummary[] = tools.map(({ slug, name, tagline, category }) => ({
+  slug,
+  name,
+  tagline,
+  category,
+}));
+
+export function getTool(slug: string): Tool | undefined {
+  return tools.find((tool) => tool.slug === slug);
+}
