@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { ToolsBrowser } from "@/components/ui/tools-browser";
-import { categories, tools } from "@/lib/tools";
+import { tools } from "@/lib/tools";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -27,15 +27,7 @@ export default function ToolsPage() {
   return (
     <main id="main" className="mx-auto w-full max-w-[1400px]">
       <header className="clay rounded-[28px] p-5 sm:p-8">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="chip">{tools.length} tools</span>
-          <span className="chip">{categories.length} kinds</span>
-          <span className="chip chip-accent">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
-            no sign up
-          </span>
-        </div>
-        <h1 className="mt-3 text-[clamp(2rem,4.4vw,3rem)] leading-[1.02] text-ink">
+        <h1 className="text-[clamp(2rem,4.4vw,3rem)] leading-[1.02] text-ink">
           All {tools.length} tools
         </h1>
         <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted">
