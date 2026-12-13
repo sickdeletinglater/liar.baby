@@ -7,12 +7,13 @@ export const featuredTools: Tool[] = [
     seoTitle: "File Converter – Images, Audio, Video and PDF",
     tagline: "Drop any file and pick a new format.",
     description:
-      "Drop an image, an audio file, a video or a PDF. The tool reads the file type, offers the formats that fit, and converts on your device. Images become PNG, JPG, WebP or AVIF, audio becomes WAV, video becomes GIF, and PDF pages become images.",
+      "Drop an image, an audio file, a video or a PDF. The tool reads the file type, offers the formats that fit, and converts on your device. Images become PNG, JPG, WebP or AVIF, audio becomes MP3 or WAV, video becomes GIF, and PDF pages become images.",
     category: "files",
     keywords: [
       "file converter",
       "convert a file",
       "mp3 to wav",
+      "wav to mp3",
       "mp4 to gif",
       "pdf to png",
       "image converter",
@@ -25,7 +26,7 @@ export const featuredTools: Tool[] = [
       },
       {
         q: "Which formats can I get?",
-        a: "Images: PNG, JPG, WebP and AVIF when the browser can write it. Audio: WAV. Video: GIF. PDF: PNG or JPG pages.",
+        a: "Images: PNG, JPG, WebP and AVIF when the browser can write it. Audio: MP3 at 128, 192 or 320 kbps, and WAV. Video: GIF. PDF: PNG or JPG pages.",
       },
       {
         q: "Is my file uploaded?",

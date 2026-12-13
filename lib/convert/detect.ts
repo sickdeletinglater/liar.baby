@@ -7,6 +7,7 @@ export type Target = {
   label: string;
   ext: string;
   mime?: string;
+  note: string;
 };
 
 const BY_EXTENSION: Record<string, FileKind> = {
@@ -62,28 +63,31 @@ export function detectKind(file: File): FileKind {
 export function targetsFor(kind: FileKind, canAvif: boolean): Target[] {
   if (kind === "image") {
     const list: Target[] = [
-      { id: "png", label: "PNG", ext: "png", mime: "image/png" },
-      { id: "jpeg", label: "JPG", ext: "jpg", mime: "image/jpeg" },
-      { id: "webp", label: "WebP", ext: "webp", mime: "image/webp" },
+      { id: "png", label: "PNG", ext: "png", mime: "image/png", note: "Lossless, keeps transparency" },
+      { id: "jpeg", label: "JPG", ext: "jpg", mime: "image/jpeg", note: "Small photos, no transparency" },
+      { id: "webp", label: "WebP", ext: "webp", mime: "image/webp", note: "Small files, wide support" },
     ];
-    if (canAvif) list.push({ id: "avif", label: "AVIF", ext: "avif", mime: "image/avif" });
+    if (canAvif) {
+      list.push({ id: "avif", label: "AVIF", ext: "avif", mime: "image/avif", note: "Smallest files, newer browsers" });
+    }
     return list;
   }
 
   if (kind === "audio") {
     return [
-      { id: "wav", label: "WAV", ext: "wav" },
+      { id: "mp3", label: "MP3", ext: "mp3", mime: "audio/mpeg", note: "Small, plays everywhere" },
+      { id: "wav", label: "WAV", ext: "wav", mime: "audio/wav", note: "Lossless, big files" },
     ];
   }
 
   if (kind === "video") {
-    return [{ id: "gif", label: "GIF", ext: "gif" }];
+    return [{ id: "gif", label: "GIF", ext: "gif", note: "Silent loop, no player needed" }];
   }
 
   if (kind === "pdf") {
     return [
-      { id: "png", label: "PNG pages", ext: "png", mime: "image/png" },
-      { id: "jpeg", label: "JPG pages", ext: "jpg", mime: "image/jpeg" },
+      { id: "png", label: "PNG pages", ext: "png", mime: "image/png", note: "Sharp pages, one file per page" },
+      { id: "jpeg", label: "JPG pages", ext: "jpg", mime: "image/jpeg", note: "Smaller pages, one file per page" },
     ];
   }
 
