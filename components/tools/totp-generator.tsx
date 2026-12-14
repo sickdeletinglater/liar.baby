@@ -110,6 +110,12 @@ export default function TotpGenerator() {
     return `${window.location.origin}/tools/totp-generator?${params.toString()}`;
   }, [secret, digits, algorithm, period]);
 
+  useEffect(() => {
+    if (!link || window.location.pathname !== "/tools/totp-generator") return;
+    const target = secret.trim() ? link : link.split("?")[0];
+    if (window.location.href !== target) window.history.replaceState(null, "", target);
+  }, [link, secret]);
+
   const size = Number(digits);
   const step = Math.floor(now / 1000 / period);
   const remaining = period - (Math.floor(now / 1000) % period);
