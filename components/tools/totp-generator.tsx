@@ -63,11 +63,33 @@ async function totp(
   return String(number % 10 ** digits).padStart(digits, "0");
 }
 
+function clampPeriod(value: number) {
+  return Number.isFinite(value) ? Math.min(300, Math.max(10, Math.round(value))) : 30;
+}
+
+function readParams() {
+  const fallback = { secret: "", digits: "6" as "6" | "8", period: 30, algorithm: "SHA-1" as Algorithm };
+  if (typeof window === "undefined") return fallback;
+
+  const params = new URLSearchParams(window.location.search);
+  const rawPeriod = params.get("period")?.trim() ?? "";
+  const name = (params.get("algorithm") ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const match = ALGORITHMS.find((item) => item.value.toLowerCase().replace(/[^a-z0-9]/g, "") === name);
+
+  return {
+    secret: (params.get("key") ?? "").trim(),
+    digits: params.get("digits") === "8" ? ("8" as const) : ("6" as const),
+    period: rawPeriod ? clampPeriod(Number(rawPeriod)) : fallback.period,
+    algorithm: match?.value ?? fallback.algorithm,
+  };
+}
+
 export default function TotpGenerator() {
-  const [secret, setSecret] = useState("");
-  const [digits, setDigits] = useState<"6" | "8">("6");
-  const [period, setPeriod] = useState(30);
-  const [algorithm, setAlgorithm] = useState<Algorithm>("SHA-1");
+  const [initial] = useState(readParams);
+  const [secret, setSecret] = useState(initial.secret);
+  const [digits, setDigits] = useState<"6" | "8">(initial.digits);
+  const [period, setPeriod] = useState(initial.period);
+  const [algorithm, setAlgorithm] = useState<Algorithm>(initial.algorithm);
   const [now, setNow] = useState(() => Date.now());
   const [codes, setCodes] = useState<string[]>([]);
   const [failed, setFailed] = useState(false);
@@ -147,10 +169,7 @@ export default function TotpGenerator() {
             min={10}
             max={300}
             value={period}
-            onChange={(event) => {
-              const next = Number(event.target.value);
-              setPeriod(Number.isFinite(next) ? Math.min(300, Math.max(10, Math.round(next))) : 30);
-            }}
+            onChange={(event) => setPeriod(clampPeriod(Number(event.target.value)))}
             aria-label="Period in seconds"
           />
         </Field>
@@ -211,7 +230,8 @@ export default function TotpGenerator() {
 
       <p className="mt-4 text-[11.5px] leading-relaxed text-muted">
         The code is a six or eight digit number. Your password is not the code, so a stolen code
-        works for one period only. The clock on this device must be close to real time.
+        works for one period only. The clock on this device must be close to real time. Add
+        ?key=…&digits=6&period=30&algorithm=sha1 to the link to open the tool with a saved key.
       </p>
     </div>
   );
