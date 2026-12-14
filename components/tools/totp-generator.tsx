@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { QRCodeSVG } from "qrcode.react";
 import { CopyButton, Field, Note, Segmented, Stats } from "@/components/ui";
 
 type Algorithm = "SHA-1" | "SHA-256" | "SHA-512";
@@ -93,6 +94,7 @@ export default function TotpGenerator() {
   const [now, setNow] = useState(() => Date.now());
   const [codes, setCodes] = useState<string[]>([]);
   const [failed, setFailed] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
@@ -152,6 +154,18 @@ export default function TotpGenerator() {
     };
   }, [decode, step, size, algorithm]);
 
+  const otpauth = useMemo(() => {
+    if (!decode.key) return "";
+    const params = new URLSearchParams({
+      secret: secret.toUpperCase().replace(/[\s-=]/g, ""),
+      digits,
+      period: String(period),
+      algorithm: algorithm.replace("-", ""),
+      issuer: "liar.baby",
+    });
+    return `otpauth://totp/${encodeURIComponent(`liar.baby:${secret.toUpperCase().replace(/[\s-=]/g, "")}`)}?${params.toString()}`;
+  }, [decode, secret, digits, period, algorithm]);
+
   const current = codes[0] ?? "";
   const shown = current ? `${current.slice(0, Math.ceil(size / 2))} ${current.slice(Math.ceil(size / 2))}` : "";
   const percent = Math.round((remaining / period) * 100);
@@ -159,15 +173,26 @@ export default function TotpGenerator() {
   return (
     <div className="card p-5 sm:p-6">
       <Field label="Secret key" hint="base32">
-        <input
-          type="text"
-          className="field font-mono text-[13px]"
-          value={secret}
-          onChange={(event) => setSecret(event.target.value)}
-          placeholder="JBSWY3DPEHPK3PXP"
-          autoComplete="off"
-          spellCheck={false}
-        />
+        <div className="relative">
+          <input
+            type={hidden ? "password" : "text"}
+            className="field pr-16 font-mono text-[13px]"
+            value={secret}
+            onChange={(event) => setSecret(event.target.value)}
+            placeholder="JBSWY3DPEHPK3PXP"
+            autoComplete="off"
+            spellCheck={false}
+            aria-label="Secret key"
+          />
+          <button
+            type="button"
+            className="btn-ghost absolute top-1/2 right-1 -translate-y-1/2 px-2 py-1 text-[11px]"
+            onClick={() => setHidden((value) => !value)}
+            disabled={!secret}
+          >
+            {hidden ? "Show" : "Hide"}
+          </button>
+        </div>
       </Field>
 
       <div className="mt-4 flex flex-wrap items-center gap-4">
@@ -190,12 +215,20 @@ export default function TotpGenerator() {
             aria-label="Period in seconds"
           />
         </Field>
-        <div className="flex items-end">
+        <div className="flex items-end gap-2">
           <CopyButton
             value={decode.key ? link : ""}
             label="Copy link"
             className="btn-ghost px-2.5 py-1.5 text-[12px]"
           />
+          <button
+            type="button"
+            className="btn-ghost px-2.5 py-1.5 text-[12px]"
+            onClick={() => setSecret("")}
+            disabled={!secret}
+          >
+            Clear link
+          </button>
         </div>
       </div>
 
@@ -250,6 +283,25 @@ export default function TotpGenerator() {
             </li>
           ))}
         </ul>
+      ) : null}
+
+      {otpauth ? (
+        <div className="mt-3 flex flex-wrap items-center gap-4 rounded-xl border border-line bg-bg p-4">
+          <div className="rounded-lg bg-white p-2">
+            <QRCodeSVG value={otpauth} size={104} marginSize={0} level="M" title="TOTP setup QR" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-[13px] font-medium text-ink">Add to an authenticator app</p>
+            <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+              Scan the code, or copy the setup link. Both stay in this tab.
+            </p>
+            <CopyButton
+              value={otpauth}
+              label="Copy setup link"
+              className="btn-ghost mt-2 px-2.5 py-1 text-[11.5px]"
+            />
+          </div>
+        </div>
       ) : null}
 
       <p className="mt-4 text-[11.5px] leading-relaxed text-muted">

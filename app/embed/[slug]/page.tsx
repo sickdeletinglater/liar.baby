@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { EmbedFrame } from "@/components/embed/embed-frame";
 import { ToolMount } from "@/components/ui/tool-mount";
 import { getTool, tools } from "@/lib/tools";
 import { displayName } from "@/lib/utils";
@@ -31,6 +32,13 @@ export default async function EmbedPage({ params }: { params: Promise<{ slug: st
 
   return (
     <main className="mx-auto w-full max-w-[1000px] px-3 py-4 sm:px-5">
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "(function(){var d=document.documentElement;d.dataset.embed='1';var t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')d.dataset.theme=t;})()",
+        }}
+      />
+      <EmbedFrame />
       <div className="mb-2 flex items-center justify-between gap-3 px-1">
         <p className="truncate text-[13px] font-medium text-ink">{displayName(tool.name)}</p>
         <Link

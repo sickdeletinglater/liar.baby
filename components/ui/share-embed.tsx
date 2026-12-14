@@ -135,9 +135,13 @@ function Modal({
   );
 }
 
+const HEIGHT_SCRIPT =
+  '<script>addEventListener("message",function(e){var f=document.getElementById("liar-embed");if(f&&e.source===f.contentWindow&&e.data&&e.data.type==="liar-embed-height"){f.style.height=e.data.height+"px"}})</script>';
+
 export function ShareEmbed({ slug, name }: { slug: string; name: string }) {
   const [open, setOpen] = useState<"share" | "embed" | null>(null);
   const [mode, setMode] = useState<Mode>("fixed");
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [origin, setOrigin] = useState("https://liar.baby");
 
   useEffect(() => {
@@ -145,12 +149,12 @@ export function ShareEmbed({ slug, name }: { slug: string; name: string }) {
   }, []);
 
   const url = `${origin}/tools/${slug}`;
-  const embedUrl = `${origin}/embed/${slug}`;
+  const embedUrl = `${origin}/embed/${slug}${theme === "light" ? "?theme=light" : ""}`;
   const text = `${name} on liar.baby`;
 
   const snippets: Record<Mode, string> = {
-    fixed: `<iframe src="${embedUrl}" width="720" height="560" style="border:1px solid #d4d4ce;border-radius:16px" title="${text}" loading="lazy"></iframe>`,
-    responsive: `<div style="position:relative;width:100%;max-width:720px;aspect-ratio:4/3"><iframe src="${embedUrl}" title="${text}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:1px solid #d4d4ce;border-radius:16px"></iframe></div>`,
+    fixed: `<iframe id="liar-embed" src="${embedUrl}" width="720" height="560" style="border:1px solid #d4d4ce;border-radius:16px" title="${text}" loading="lazy"></iframe>\n${HEIGHT_SCRIPT}`,
+    responsive: `<div style="width:100%;max-width:720px"><iframe id="liar-embed" src="${embedUrl}" title="${text}" loading="lazy" style="width:100%;height:640px;border:1px solid #d4d4ce;border-radius:16px"></iframe></div>\n${HEIGHT_SCRIPT}`,
     button: `<a href="${url}" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#c04a2c;color:#fff8f4;font:600 14px system-ui;text-decoration:none">Open ${name} on liar.baby</a>`,
   };
 
@@ -237,6 +241,31 @@ export function ShareEmbed({ slug, name }: { slug: string; name: string }) {
             ))}
           </div>
 
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-medium uppercase tracking-wide text-muted">Theme</span>
+            <div className="inline-flex rounded-xl border border-line bg-bg p-0.5">
+              {(
+                [
+                  { id: "dark", label: "Dark" },
+                  { id: "light", label: "Light" },
+                ] as { id: "dark" | "light"; label: string }[]
+              ).map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={theme === option.id}
+                  onClick={() => setTheme(option.id)}
+                  className={cn(
+                    "rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+                    theme === option.id ? "bg-accent/15 text-ink" : "text-muted hover:text-ink",
+                  )}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap break-all rounded-xl border border-line bg-bg p-3 font-mono text-[11px] leading-relaxed text-ink/90">
             {snippets[mode]}
           </pre>
@@ -251,7 +280,7 @@ export function ShareEmbed({ slug, name }: { slug: string; name: string }) {
           <p className="mt-4 text-[11px] leading-relaxed text-muted">
             {mode === "button"
               ? "This button opens the full tool on liar.baby in a new tab."
-              : "The frame loads only the tool, without the site menu or footer. Keep it at least 360 px wide."}
+              : "The frame loads only the tool, without the site menu or footer, and grows to fit it. Keep it at least 360 px wide."}
           </p>
         </Modal>
       ) : null}
