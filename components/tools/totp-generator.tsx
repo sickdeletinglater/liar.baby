@@ -99,6 +99,17 @@ export default function TotpGenerator() {
     return () => window.clearInterval(id);
   }, []);
 
+  const link = useMemo(() => {
+    if (typeof window === "undefined") return "";
+    const params = new URLSearchParams({
+      key: secret.trim(),
+      digits,
+      algorithm: algorithm.toLowerCase().replace("-", ""),
+      period: String(period),
+    });
+    return `${window.location.origin}/tools/totp-generator?${params.toString()}`;
+  }, [secret, digits, algorithm, period]);
+
   const size = Number(digits);
   const step = Math.floor(now / 1000 / period);
   const remaining = period - (Math.floor(now / 1000) % period);
@@ -173,6 +184,13 @@ export default function TotpGenerator() {
             aria-label="Period in seconds"
           />
         </Field>
+        <div className="flex items-end">
+          <CopyButton
+            value={decode.key ? link : ""}
+            label="Copy link"
+            className="btn-ghost px-2.5 py-1.5 text-[12px]"
+          />
+        </div>
       </div>
 
       {decode.error && secret ? (
@@ -230,8 +248,8 @@ export default function TotpGenerator() {
 
       <p className="mt-4 text-[11.5px] leading-relaxed text-muted">
         The code is a six or eight digit number. Your password is not the code, so a stolen code
-        works for one period only. The clock on this device must be close to real time. Add
-        ?key=…&digits=6&period=30&algorithm=sha1 to the link to open the tool with a saved key.
+        works for one period only. The clock on this device must be close to real time. Copy link
+        puts the key, digits, algorithm and period in the link, so the key stays in your history.
       </p>
     </div>
   );
