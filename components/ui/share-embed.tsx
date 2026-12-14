@@ -241,30 +241,32 @@ export function ShareEmbed({ slug, name }: { slug: string; name: string }) {
             ))}
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-medium uppercase tracking-wide text-muted">Theme</span>
-            <div className="inline-flex rounded-xl border border-line bg-bg p-0.5">
-              {(
-                [
-                  { id: "dark", label: "Dark" },
-                  { id: "light", label: "Light" },
-                ] as { id: "dark" | "light"; label: string }[]
-              ).map((option) => (
-                <button
-                  key={option.id}
-                  type="button"
-                  aria-pressed={theme === option.id}
-                  onClick={() => setTheme(option.id)}
-                  className={cn(
-                    "rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
-                    theme === option.id ? "bg-accent/15 text-ink" : "text-muted hover:text-ink",
-                  )}
-                >
-                  {option.label}
-                </button>
-              ))}
+          {mode !== "button" ? (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-medium uppercase tracking-wide text-muted">Theme</span>
+              <div className="inline-flex rounded-xl border border-line bg-bg p-0.5">
+                {(
+                  [
+                    { id: "dark", label: "Dark" },
+                    { id: "light", label: "Light" },
+                  ] as { id: "dark" | "light"; label: string }[]
+                ).map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={theme === option.id}
+                    onClick={() => setTheme(option.id)}
+                    className={cn(
+                      "rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+                      theme === option.id ? "bg-accent/15 text-ink" : "text-muted hover:text-ink",
+                    )}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          ) : null}
 
           <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap break-all rounded-xl border border-line bg-bg p-3 font-mono text-[11px] leading-relaxed text-ink/90">
             {snippets[mode]}
