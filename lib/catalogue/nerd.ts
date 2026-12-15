@@ -211,4 +211,99 @@ export const nerdTools: Tool[] = [
       },
     ],
   },
+  {
+    slug: "roman-numerals",
+    name: "Roman Numeral Converter",
+    seoTitle: "Roman Numeral Converter – Numbers and Numerals",
+    tagline: "Turn a number into a Roman numeral and back.",
+    description:
+      "Convert a whole number from 1 to 3999 into a Roman numeral, or read a numeral back to a number. The page shows each step of the build and rejects forms the rules do not allow, such as IIII or VX.",
+    category: "nerd",
+    also: ["text"],
+    keywords: [
+      "roman numeral converter",
+      "roman numerals",
+      "number to roman",
+      "roman to number",
+      "latin numerals",
+      "roman numeral chart",
+    ],
+    faq: [
+      {
+        q: "Why does it stop at 3999?",
+        a: "The standard letters reach MMMCMXCIX, which is 3999. A larger value needs a bar over a letter, and this page does not use that form.",
+      },
+      {
+        q: "Why is IIII rejected?",
+        a: "A symbol may repeat at most three times, so 4 is IV. Clock faces often print IIII, but that is a clock convention, not the rule.",
+      },
+      {
+        q: "Which pairs may subtract?",
+        a: "I before V or X, X before L or C, and C before D or M. Nothing else subtracts, so VX and IL are not valid.",
+      },
+    ],
+  },
+  {
+    slug: "hex-dump",
+    name: "Hex Dump Viewer",
+    seoTitle: "Hex Dump Viewer – Bytes as Hex and ASCII",
+    tagline: "See the bytes of any text or file as hex and text.",
+    description:
+      "Dump the bytes of pasted text or a dropped file as offset, hex and ASCII, the same shape as xxd. Set the bytes per line and the offset base, then copy or download the dump.",
+    category: "nerd",
+    also: ["developer"],
+    keywords: [
+      "hex dump",
+      "hex viewer",
+      "binary viewer",
+      "xxd online",
+      "byte inspector",
+      "hex editor view",
+    ],
+    faq: [
+      {
+        q: "What is the first column?",
+        a: "The byte position at the start of the row, in hex by default. Switch to decimal if you count bytes in base ten.",
+      },
+      {
+        q: "Why do some characters show as a dot?",
+        a: "The text column holds printable characters only. A byte below 32 or above 126 shows as a dot so the columns stay even.",
+      },
+      {
+        q: "How large a file works?",
+        a: "Up to 2 MB. A larger file is stopped with a message, because a huge dump makes the tab slow.",
+      },
+    ],
+  },
+  {
+    slug: "ascii-table",
+    name: "ASCII Table",
+    seoTitle: "ASCII Table – Codes, Hex, Binary and Entities",
+    tagline: "Look up any ASCII or Latin-1 code.",
+    description:
+      "Look up every ASCII code from 0 to 127 and the Latin-1 range from 160 to 255. Each row shows decimal, hex, octal, binary, the character, its HTML entity and a name, with a search and a click to copy.",
+    category: "nerd",
+    keywords: [
+      "ascii table",
+      "ascii codes",
+      "ascii chart",
+      "hex codes",
+      "html entities list",
+      "character codes",
+    ],
+    faq: [
+      {
+        q: "Why are codes 128 to 159 missing?",
+        a: "That block has no standard characters. Codepages such as Windows-1252 put different symbols there, so a table cannot show one answer.",
+      },
+      {
+        q: "What is the difference between ASCII and Latin-1?",
+        a: "ASCII covers English letters, digits and punctuation in 0 to 127. Latin-1 adds accents and symbols for Western European text from 160 to 255.",
+      },
+      {
+        q: "What does a click copy?",
+        a: "The character itself. For a control code it copies the hex form, such as 0x0A, because the character cannot be pasted as text.",
+      },
+    ],
+  },
 ];

@@ -349,4 +349,98 @@ export const textTools: Tool[] = [
       },
     ],
   },
+  {
+    slug: "readability",
+    name: "Readability Checker",
+    seoTitle: "Readability Checker – Flesch Score and Word Frequency",
+    tagline: "Score how easy your text is to read.",
+    description:
+      "Score a block of text with Flesch reading ease, the Flesch-Kincaid grade and Gunning fog. See the average sentence length, the syllables per word, the longest sentence and the most used words, with a report you can copy.",
+    category: "text",
+    keywords: [
+      "readability checker",
+      "flesch reading ease",
+      "flesch kincaid grade",
+      "gunning fog index",
+      "word frequency",
+      "reading level",
+    ],
+    faq: [
+      {
+        q: "What does a Flesch score of 60 mean?",
+        a: "A score near 60 to 70 is plain English for a general reader. A higher score is easier, and a lower score needs more schooling.",
+      },
+      {
+        q: "How is a syllable counted?",
+        a: "By a spelling rule: a group of vowels is one syllable, and a silent e at the end is dropped. A rare word can be off by one.",
+      },
+      {
+        q: "Why do the word counts differ from my editor?",
+        a: "The checker counts groups of letters and numbers, so a hyphenated word counts once and a number counts as a word.",
+      },
+    ],
+  },
+  {
+    slug: "emoji-picker",
+    name: "Emoji Picker",
+    seoTitle: "Emoji Picker – Search and Copy Any Emoji",
+    tagline: "Search emoji by name and copy one in a click.",
+    description:
+      "Search a list of common emoji by name or keyword, filter by group and click the one you need to copy it. The list covers smileys, people, animals, food, travel, objects, symbols and flags.",
+    category: "text",
+    keywords: [
+      "emoji picker",
+      "emoji search",
+      "copy emoji",
+      "emoji list",
+      "emoji keyboard",
+      "emoji names",
+    ],
+    faq: [
+      {
+        q: "How do I copy an emoji?",
+        a: "Click it. The emoji goes to your clipboard, and a short line confirms the copy.",
+      },
+      {
+        q: "Why are there no skin tone versions?",
+        a: "The list keeps one form of each emoji so the search stays simple. Your system keyboard has the skin tone variants.",
+      },
+      {
+        q: "Does it work on old systems?",
+        a: "A very old system may show an empty box for a newer emoji. The copy still holds the right character.",
+      },
+    ],
+  },
+  {
+    slug: "random-picker",
+    name: "Random Picker",
+    seoTitle: "Random Picker – Names, Dice and Numbers",
+    tagline: "Pick a name, roll dice or draw random numbers.",
+    description:
+      "Pick one or more names from a list, roll a set of dice and draw numbers from a range. Every result comes from the browser's secure random source, with an option to avoid repeats.",
+    category: "text",
+    also: ["calculator"],
+    keywords: [
+      "random picker",
+      "random name picker",
+      "dice roller",
+      "random number generator",
+      "raffle picker",
+      "pick a winner",
+    ],
+    faq: [
+      {
+        q: "Is the pick fair?",
+        a: "Yes. It uses crypto.getRandomValues and throws away values that would bias the range, so each item has the same chance.",
+      },
+      {
+        q: "Can I pick several names without a repeat?",
+        a: "Yes. Set how many you need and keep No repeats on. The names are shuffled and taken from the top.",
+      },
+      {
+        q: "Which dice can I roll?",
+        a: "Any die from 2 to 100 sides, up to 20 dice at once, with the total shown beside the individual results.",
+      },
+    ],
+  },
 ];

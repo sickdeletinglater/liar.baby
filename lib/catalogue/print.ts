@@ -211,4 +211,34 @@ export const printTools: Tool[] = [
       },
     ],
   },
+  {
+    slug: "calendar-sheet",
+    name: "Calendar Sheet",
+    seoTitle: "Printable Calendar – Month or Whole Year Sheet",
+    tagline: "Print a clean month or year calendar.",
+    description:
+      "Pick a year and a month, or the whole year, and get an A4 calendar sheet with clear day cells. Set the week start and add week numbers to a month sheet, then print or download the PDF.",
+    category: "print",
+    keywords: [
+      "printable calendar",
+      "month calendar pdf",
+      "year planner",
+      "blank calendar",
+      "week numbers",
+    ],
+    faq: [
+      {
+        q: "Can I add my own notes?",
+        a: "Not on the sheet itself. The day cells are empty on purpose, so you can write in them after you print the page.",
+      },
+      {
+        q: "Why are week numbers missing on the year sheet?",
+        a: "Twelve months on one page leaves little room per cell. Week numbers fit on a single-month sheet, where the cells are larger.",
+      },
+      {
+        q: "Which way are the weeks counted?",
+        a: "With Monday start the numbers are ISO 8601 weeks. With Sunday start the number is the ISO week that holds the Monday of the same row.",
+      },
+    ],
+  },
 ];

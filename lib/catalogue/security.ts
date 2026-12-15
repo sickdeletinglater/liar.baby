@@ -261,4 +261,34 @@ export const securityTools: Tool[] = [
       },
     ],
   },
+  {
+    slug: "bcrypt-hash",
+    name: "Password Hash Generator",
+    seoTitle: "Password Hash Generator – bcrypt and PBKDF2",
+    tagline: "Hash a password with bcrypt or PBKDF2, then check it.",
+    description:
+      "Make a bcrypt hash with a cost from 4 to 14, or a PBKDF2-SHA256 hash with 100,000 to 600,000 rounds. Paste a hash and a password to check a match. The password and the hash stay in the browser.",
+    category: "security",
+    keywords: [
+      "bcrypt hash generator",
+      "pbkdf2 hash",
+      "password hash online",
+      "bcrypt cost",
+      "verify bcrypt hash",
+    ],
+    faq: [
+      {
+        q: "bcrypt or PBKDF2?",
+        a: "Both are slow on purpose. bcrypt is the common pick for a login table. PBKDF2 comes with the browser crypto API, so it needs no library and is a safe default when bcrypt is not available.",
+      },
+      {
+        q: "Which cost should I use?",
+        a: "Cost 10 is a common default and takes about 100 ms. Each step up doubles the time for you and for an attacker. Set the highest cost your login can afford.",
+      },
+      {
+        q: "Is my password sent anywhere?",
+        a: "No. The page hashes in your browser and makes no network call. Still, do not type a real password into a site you do not trust.",
+      },
+    ],
+  },
 ];

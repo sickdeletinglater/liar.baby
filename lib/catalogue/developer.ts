@@ -520,4 +520,205 @@ export const developerTools: Tool[] = [
       },
     ],
   },
+  {
+    slug: "yaml-json",
+    name: "YAML to JSON",
+    seoTitle: "YAML to JSON – Convert YAML and JSON Both Ways",
+    tagline: "Convert YAML to JSON, or JSON to YAML.",
+    description:
+      "Paste YAML to get JSON, or paste JSON to get YAML. A syntax error points at the line and column that broke it, so a broken config file is easy to find. Copy the result or download it as a file.",
+    category: "developer",
+    keywords: [
+      "yaml to json",
+      "json to yaml",
+      "yaml converter",
+      "yaml parser",
+      "convert yaml",
+    ],
+    faq: [
+      {
+        q: "Why did my comments disappear?",
+        a: "JSON has no comments, so they are dropped on the way from YAML to JSON. YAML to JSON also flattens anchors and merge keys into plain values.",
+      },
+      {
+        q: "Does it read multi-document YAML?",
+        a: "It reads the first document in the file. Split a file with several documents on the --- line and convert them one at a time.",
+      },
+      {
+        q: "Which JSON style does it write?",
+        a: "Two-space indentation, keys in the order you wrote them. YAML output uses two spaces and no line wrapping.",
+      },
+    ],
+  },
+  {
+    slug: "xml-formatter",
+    name: "XML Formatter",
+    seoTitle: "XML Formatter – Format, Indent and Minify XML",
+    tagline: "Indent or minify an XML document.",
+    description:
+      "Format XML with two or four spaces per level, or minify it to one line. The parser reports the line and column of a broken tag, and the result shows how many bytes you saved.",
+    category: "developer",
+    keywords: ["xml formatter", "format xml", "xml beautifier", "minify xml", "xml indentation"],
+    faq: [
+      {
+        q: "What makes XML invalid?",
+        a: "One unclosed tag is enough. Every element needs a closing tag or a self-closing slash, and attribute values need quotes.",
+      },
+      {
+        q: "Does it change my data?",
+        a: "No. It only changes whitespace between tags. Whitespace inside a text node is kept when you tick the keep box.",
+      },
+      {
+        q: "Is the document sent anywhere?",
+        a: "No. The browser parses it on your machine with its own XML parser.",
+      },
+    ],
+  },
+  {
+    slug: "code-minifier",
+    name: "Code Minifier",
+    seoTitle: "Code Minifier – Minify CSS, JavaScript and HTML",
+    tagline: "Minify or beautify CSS, JavaScript and HTML.",
+    description:
+      "Cut comments and spare whitespace from CSS, JavaScript or HTML, or lay the code back out with clean indentation. Strings and regexes stay intact and the size change is shown in bytes.",
+    category: "developer",
+    also: ["text"],
+    keywords: [
+      "code minifier",
+      "minify css",
+      "minify javascript",
+      "minify html",
+      "beautify code",
+    ],
+    faq: [
+      {
+        q: "Does it rename variables?",
+        a: "No. The pass is conservative: it removes comments and spare whitespace and keeps names. A build minifier such as esbuild or terser renames and folds code, which makes it much smaller.",
+      },
+      {
+        q: "Does it break JavaScript?",
+        a: "The tool keeps the line breaks in JavaScript, because a newline can end a statement. Keep a copy of the source and test the result before you ship it.",
+      },
+      {
+        q: "Which parts are left alone?",
+        a: "HTML keeps the inside of script, style, pre and textarea blocks. CSS and JavaScript strings are copied as they are.",
+      },
+    ],
+  },
+  {
+    slug: "json-schema",
+    name: "JSON Schema Generator",
+    seoTitle: "JSON Schema Generator – Infer a Draft-07 Schema",
+    tagline: "Make a JSON Schema from a JSON sample.",
+    description:
+      "Paste a JSON sample and get a draft-07 schema with types, required keys, array items and common formats such as email, date-time and uri. Object shapes that repeat become definitions and are linked with $ref.",
+    category: "developer",
+    keywords: [
+      "json schema generator",
+      "json schema",
+      "infer schema",
+      "json validation",
+      "draft-07",
+    ],
+    faq: [
+      {
+        q: "Is every key required?",
+        a: "In the schema, yes. One sample cannot show that a key is sometimes missing, so remove the keys you need to make optional from the required list.",
+      },
+      {
+        q: "How are formats guessed?",
+        a: "From the shape of the string: an email address, an ISO date, a date-time or a URI. Other strings stay plain strings with no format.",
+      },
+      {
+        q: "Why draft-07?",
+        a: "It is the version that the widest set of validators still reads. Change the $schema line when your tool needs a newer draft.",
+      },
+    ],
+  },
+  {
+    slug: "license-generator",
+    name: "License Generator",
+    seoTitle: "License Generator – MIT, Apache, GPL and More",
+    tagline: "Fill a licence with your name and year.",
+    description:
+      "Pick a licence, set the year and the copyright holder, and get the full text of MIT, Apache 2.0, BSD 3-Clause, GPL 3.0, MPL 2.0 or the Unlicense. Copy it or download it as a LICENSE file.",
+    category: "developer",
+    keywords: [
+      "license generator",
+      "mit license",
+      "apache license",
+      "gpl license",
+      "open source license",
+      "license file",
+    ],
+    faq: [
+      {
+        q: "Which licence should I pick?",
+        a: "MIT is short and permissive and fits most small libraries. Apache 2.0 adds a patent grant. GPL 3.0 is copyleft and needs you to publish the source of a fork.",
+      },
+      {
+        q: "Is the text the official one?",
+        a: "Yes. MIT, BSD, Apache, GPL and MPL come from their published text. Only the year and the holder are filled in.",
+      },
+      {
+        q: "Where does the file go?",
+        a: "Put LICENSE in the root of the repository. GitHub then shows the licence on the project page.",
+      },
+    ],
+  },
+  {
+    slug: "punycode",
+    name: "Punycode Converter",
+    seoTitle: "Punycode Converter – International Domain Names",
+    tagline: "Turn a Unicode domain into its xn-- form, or back.",
+    description:
+      "Convert a domain between Unicode and punycode with the RFC 3492 rules, one label at a time. See the ASCII form, the Unicode form and the URL the browser builds.",
+    category: "developer",
+    also: ["text"],
+    keywords: ["punycode", "idn converter", "xn-- domain", "international domain", "domain to ascii"],
+    faq: [
+      {
+        q: "What is punycode?",
+        a: "A way to write a domain with letters outside ASCII as plain ASCII, marked with an xn-- prefix. It lets an old system carry the name.",
+      },
+      {
+        q: "Why does an xn-- link look odd?",
+        a: "The browser shows the Unicode form for most scripts. Some look alike letters are kept as xn-- on purpose, so a spoofed name is easier to spot.",
+      },
+      {
+        q: "Which characters are allowed?",
+        a: "Letters, digits and the hyphen. Upper case is folded to lower case, which DNS does anyway.",
+      },
+    ],
+  },
+  {
+    slug: "user-agent",
+    name: "User Agent Parser",
+    seoTitle: "User Agent Parser – Read a Browser and Device String",
+    tagline: "Read a user agent string.",
+    description:
+      "Paste a user agent string, or read the one this browser sends, to see the browser, version, engine, operating system, device type and mobile flag. Sample strings cover the common cases.",
+    category: "developer",
+    keywords: [
+      "user agent parser",
+      "user agent string",
+      "ua parser",
+      "browser detection",
+      "navigator useragent",
+    ],
+    faq: [
+      {
+        q: "Can I trust the result?",
+        a: "It is a hint only. A browser can send any string it likes, and a bot often copies a real one. Do not use it to grant access.",
+      },
+      {
+        q: "Why is the version reduced?",
+        a: "Chrome, Firefox and Safari send a frozen or shortened version on purpose, to make fingerprinting harder. The page shows what the string holds.",
+      },
+      {
+        q: "Is my string sent anywhere?",
+        a: "No. The parse runs in the page. Nothing is stored and nothing leaves your browser.",
+      },
+    ],
+  },
 ];

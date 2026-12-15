@@ -422,4 +422,64 @@ export const videoTools: Tool[] = [
       },
     ],
   },
+  {
+    slug: "video-joiner",
+    name: "Video Joiner",
+    seoTitle: "Video Joiner – Put Clips Together in One File",
+    tagline: "Join several clips into one video.",
+    description:
+      "Drop two or more clips, put them in the order you want and record them onto one canvas. The result keeps the audio of every clip and downloads as one file.",
+    category: "video",
+    keywords: [
+      "video joiner",
+      "join videos",
+      "merge video clips",
+      "combine videos",
+      "video concatenator",
+    ],
+    faq: [
+      {
+        q: "How long does a join take?",
+        a: "About as long as the clips. The clips play in the page and are recorded as they run, so leave the tab open.",
+      },
+      {
+        q: "What file do I get?",
+        a: "WebM in most browsers. The picture is redrawn on a canvas, so it is a new encode, not a copy of the original files.",
+      },
+      {
+        q: "Why does a clip fail to load?",
+        a: "The browser cannot decode its codec. MP4 with H.264 and WebM usually work. Convert the clip first if it will not open.",
+      },
+    ],
+  },
+  {
+    slug: "video-watermark",
+    name: "Video Watermark",
+    seoTitle: "Video Watermark – Add Text or a Logo to a Video",
+    tagline: "Put text or a logo on a video.",
+    description:
+      "Add a line of text or a PNG logo to a video. Pick one of nine positions, then set the size, opacity, margin and rotation. The mark is drawn on every frame and the sound stays in.",
+    category: "video",
+    keywords: [
+      "video watermark",
+      "add logo to video",
+      "watermark video",
+      "text on video",
+      "brand video",
+    ],
+    faq: [
+      {
+        q: "Does the video keep its sound?",
+        a: "Yes. The audio track is recorded with the new picture.",
+      },
+      {
+        q: "Can I move the mark?",
+        a: "Yes. Pick any of the nine positions and set the margin. A corner with a small margin is hard to crop out.",
+      },
+      {
+        q: "Is the export instant?",
+        a: "No. The video is re-encoded in real time, so a two minute clip takes about two minutes and saves as WebM.",
+      },
+    ],
+  },
 ];

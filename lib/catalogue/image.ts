@@ -595,4 +595,125 @@ export const imageTools: Tool[] = [
       },
     ],
   },
+  {
+    slug: "image-pixelate",
+    name: "Image Pixelator",
+    seoTitle: "Image Pixelator – Pixelate or Blur a Photo",
+    tagline: "Pixelate or blur an image.",
+    description:
+      "Turn a PNG, JPG or WebP into a mosaic or add a soft blur. Set the block size or the blur radius, watch the preview and download a PNG. The effect covers the whole image.",
+    category: "image",
+    keywords: [
+      "pixelate image",
+      "blur image",
+      "mosaic photo",
+      "censor image",
+      "pixelate photo online",
+    ],
+    faq: [
+      {
+        q: "Does it hide a face?",
+        a: "A small block size leaves a face easy to guess. Use a block of 24 pixels or more and check the result at full size before you share it.",
+      },
+      {
+        q: "Why is the output resized?",
+        a: "A very large photo is scaled down to 4000 pixels on the long edge so the tab stays fast. Normal phone photos keep their size.",
+      },
+      {
+        q: "Can I undo the blur?",
+        a: "No. The new pixels are written into the PNG, so keep the original file.",
+      },
+    ],
+  },
+  {
+    slug: "sprite-sheet",
+    name: "Sprite Sheet Packer",
+    seoTitle: "Sprite Sheet Packer – Images into a Grid with a JSON Atlas",
+    tagline: "Pack many images into one sprite sheet.",
+    description:
+      "Drop the frames of an animation and pack them into a grid. Set the cell size, columns, gap, padding and background, reorder the frames, then download the PNG and a JSON atlas with the position of every frame.",
+    category: "image",
+    keywords: [
+      "sprite sheet",
+      "sprite atlas",
+      "texture packer",
+      "game sprites",
+      "sprite sheet generator",
+    ],
+    faq: [
+      {
+        q: "What is in the JSON atlas?",
+        a: "The sheet size and a row per image with its name and the x, y, width and height where it sits.",
+      },
+      {
+        q: "Why is the download disabled?",
+        a: "The sheet is over 8192 pixels on a side, which many engines cannot load. Use a smaller cell, fewer columns or fewer images.",
+      },
+      {
+        q: "Are my frames scaled?",
+        a: "Each frame is fitted inside its cell and keeps its ratio. A small frame is enlarged to fill the cell, so all cells line up.",
+      },
+    ],
+  },
+  {
+    slug: "heic-converter",
+    name: "HEIC Converter",
+    seoTitle: "HEIC to JPG Converter – Turn iPhone Photos into PNG or JPEG",
+    tagline: "Turn iPhone HEIC photos into PNG or JPEG.",
+    description:
+      "Convert HEIC and HEIF photos to PNG or JPEG in the browser. Drop several files, watch each one convert, then save them one by one or as a ZIP. No file leaves your computer.",
+    category: "image",
+    keywords: [
+      "heic to jpg",
+      "heic converter",
+      "heif to png",
+      "iphone photo converter",
+      "convert heic",
+    ],
+    faq: [
+      {
+        q: "Why does one file fail?",
+        a: "The decoder reads the HEIC format only. A renamed JPG or a file from a camera with its own raw format cannot be read. Export it as JPG from the phone instead.",
+      },
+      {
+        q: "Is the photo uploaded?",
+        a: "No. The decode runs in your browser and the file stays on your computer.",
+      },
+      {
+        q: "PNG or JPEG?",
+        a: "PNG keeps the full detail and is larger. JPEG at 90 percent is much smaller and fine for sharing.",
+      },
+    ],
+  },
+  {
+    slug: "image-to-gif",
+    name: "Stills to GIF",
+    seoTitle: "Images to GIF – Make an Animated GIF from Stills",
+    tagline: "Turn still images into an animated GIF.",
+    description:
+      "Drop a set of still images, put them in order, set the frame delay, the width and the fit, then build an animated GIF. Everything runs in the browser and the finished file downloads at once.",
+    category: "image",
+    also: ["video"],
+    keywords: [
+      "images to gif",
+      "still to gif",
+      "animated gif maker",
+      "photo slideshow gif",
+      "gif from pictures",
+    ],
+    faq: [
+      {
+        q: "Why is my GIF so large?",
+        a: "A GIF holds 256 colours per frame, and every frame adds to the file. Lower the width, raise the delay or use fewer images.",
+      },
+      {
+        q: "How is the frame size set?",
+        a: "The width comes from the slider and the height follows the first image. Fill crops the other images, Fit adds a white border.",
+      },
+      {
+        q: "Can it loop?",
+        a: "Yes. Loop for ever repeats the frames. Switch it off to play them once.",
+      },
+    ],
+  },
 ];

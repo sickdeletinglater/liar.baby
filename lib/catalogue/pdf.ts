@@ -301,4 +301,97 @@ export const pdfTools: Tool[] = [
       },
     ],
   },
+  {
+    slug: "pdf-signer",
+    name: "PDF Signer",
+    seoTitle: "PDF Signer – Draw and Place a Signature on a PDF",
+    tagline: "Draw a signature and put it on a PDF.",
+    description:
+      "Draw a signature with the mouse, the pen or a finger, or drop a PNG of it. Choose the page, the corner and the width, then place it with pdf-lib and download the signed PDF. The file never leaves the browser.",
+    category: "pdf",
+    also: ["files"],
+    keywords: [
+      "pdf signer",
+      "sign a pdf",
+      "add signature to pdf",
+      "electronic signature",
+      "signature image pdf",
+    ],
+    faq: [
+      {
+        q: "Is this a legal electronic signature?",
+        a: "It adds a picture of your signature to the page. That suits most forms and letters, but it is not a certificate-based digital signature, so a country or a company that needs one will not accept it.",
+      },
+      {
+        q: "Can I sign every page?",
+        a: "Yes. Turn on Sign every page. Otherwise the signature goes on the page number you type.",
+      },
+      {
+        q: "Does it keep the rest of the PDF?",
+        a: "Yes. Only a small image is added. The text, the links and the other pages stay as they were, so the text stays selectable.",
+      },
+    ],
+  },
+  {
+    slug: "pdf-unlock",
+    name: "PDF Unlock",
+    seoTitle: "PDF Unlock – Remove a Password You Already Know",
+    tagline: "Remove the password from a PDF you can open.",
+    description:
+      "Type the password the PDF asks for, then get a copy that opens with no password. Each page is copied as a picture at 150 dpi, so the new file needs no key. Only unlock files you have the right to open.",
+    category: "pdf",
+    also: ["files"],
+    keywords: [
+      "pdf unlock",
+      "remove pdf password",
+      "unlock pdf file",
+      "pdf password remover",
+      "password free pdf",
+    ],
+    faq: [
+      {
+        q: "Do I need the password?",
+        a: "Yes. The tool opens the PDF with the password you type. It does not guess or crack one.",
+      },
+      {
+        q: "Why is the text gone?",
+        a: "Each page is copied as a picture, so the words are pixels. The look is the same, but you cannot select or search the text in the new file.",
+      },
+      {
+        q: "Is the password sent anywhere?",
+        a: "No. The page, the password and the PDF stay in your browser. Nothing is uploaded.",
+      },
+    ],
+  },
+  {
+    slug: "pdf-redactor",
+    name: "PDF Redactor",
+    seoTitle: "PDF Redactor – Black Out Text for Good",
+    tagline: "Black out parts of a PDF before you share it.",
+    description:
+      "Drag black boxes over names, numbers or any words you must hide. The pages are then rebuilt as pictures with the boxes burned in, so the covered text is gone from the file and cannot be copied, searched or recovered.",
+    category: "pdf",
+    also: ["files"],
+    keywords: [
+      "pdf redactor",
+      "black out pdf",
+      "hide text in pdf",
+      "redact pdf online",
+      "remove text from pdf",
+    ],
+    faq: [
+      {
+        q: "Is the text really removed?",
+        a: "Yes. A plain black rectangle only hides the words, and a reader can still copy them. Here the page is turned into a picture with the box drawn into the pixels, so only solid black is left under it.",
+      },
+      {
+        q: "Can I mark several pages?",
+        a: "Yes. Move between pages with Prev and Next and drag as many boxes as you need on each page.",
+      },
+      {
+        q: "Why does the new PDF have no selectable text?",
+        a: "Every page becomes a picture, which is the price of a sure removal. Keep the original if you need the text layer.",
+      },
+    ],
+  },
 ];

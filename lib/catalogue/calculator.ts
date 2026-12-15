@@ -562,4 +562,125 @@ export const calculatorTools: Tool[] = [
       },
     ],
   },
+  {
+    slug: "gpa-calc",
+    name: "GPA Calculator",
+    seoTitle: "GPA Calculator – Weighted Grade Point Average",
+    tagline: "Work out your GPA and the grades you still need.",
+    description:
+      "Add each course with its grade and credits to get a credit-weighted GPA on a 4.0 or 4.3 scale. Set a target and the credits left to see the average grade the target needs.",
+    category: "calculator",
+    keywords: [
+      "gpa calculator",
+      "grade point average",
+      "weighted gpa",
+      "target gpa",
+      "college gpa",
+    ],
+    faq: [
+      {
+        q: "How is the GPA weighted?",
+        a: "Each grade point is multiplied by the course credits, then the total is divided by all credits. A four-credit course moves the GPA more than a two-credit course.",
+      },
+      {
+        q: "What is the difference between the 4.0 and 4.3 scales?",
+        a: "On the 4.3 scale an A+ is worth 4.3 instead of 4.0. Every other grade keeps the same value.",
+      },
+      {
+        q: "Does the target row account for failed courses?",
+        a: "Yes, if you add them with an F and their credits. A failed course adds credits and no points, so it lowers the GPA in the same way a school would count it.",
+      },
+    ],
+  },
+  {
+    slug: "tip-calc",
+    name: "Tip Calculator",
+    seoTitle: "Tip Calculator – Tip and Bill Split",
+    tagline: "Work out the tip and what each person pays.",
+    description:
+      "Enter the bill, pick a tip such as 10 or 15 percent, and split the total between people. Round each share up to see the small extra it adds.",
+    category: "calculator",
+    keywords: [
+      "tip calculator",
+      "bill splitter",
+      "restaurant tip",
+      "split the bill",
+      "gratuity calculator",
+    ],
+    faq: [
+      {
+        q: "Should the tip go on the bill before or after tax?",
+        a: "Bar the custom, tip on the amount before tax. Type the pre-tax bill to keep the tip at the rate you chose.",
+      },
+      {
+        q: "Why does the collected total differ from the bill?",
+        a: "Round each share up adds a few coins per person, so the sum passed round is a little higher than the bill plus tip. The page shows that extra.",
+      },
+      {
+        q: "Which currency is shown?",
+        a: "GBP, USD or EUR. Only the symbol changes. No exchange rate is applied.",
+      },
+    ],
+  },
+  {
+    slug: "ohm-calc",
+    name: "Ohm's Law Calculator",
+    seoTitle: "Ohm's Law Calculator – Voltage, Current, Resistance, Power",
+    tagline: "Type any two values and get the other two.",
+    description:
+      "Enter any two of voltage, current, resistance and power to solve the other two with Ohm's law and the power rules. A formula card shows each relation.",
+    category: "calculator",
+    keywords: [
+      "ohms law calculator",
+      "voltage current resistance",
+      "power calculator",
+      "v ir calculator",
+      "electrical formula",
+    ],
+    faq: [
+      {
+        q: "Which pairs can I enter?",
+        a: "Any two of the four values. Voltage and current, voltage and resistance, current and power and the other pairs all give a full answer.",
+      },
+      {
+        q: "Which units does it use?",
+        a: "SI units: volts, amps, ohms and watts. Change milliamps to amps or kilohms to ohms before you type the value.",
+      },
+      {
+        q: "Why does it reject zero?",
+        a: "Each formula divides by one of the values, so a zero gives no answer. A real circuit with zero resistance is a short circuit, and the current has no limit.",
+      },
+    ],
+  },
+  {
+    slug: "resistor-codes",
+    name: "Resistor Colour Codes",
+    seoTitle: "Resistor Colour Code Calculator – 4 and 5 Band",
+    tagline: "Read a resistor from its colours, or find the colours for a value.",
+    description:
+      "Pick the bands of a 4 or 5 band resistor to read its value and tolerance, or type a value to get the colours. The digit, multiplier and tolerance tables are on the page.",
+    category: "calculator",
+    also: ["nerd"],
+    keywords: [
+      "resistor colour code",
+      "resistor color code",
+      "4 band resistor",
+      "5 band resistor",
+      "resistor calculator",
+    ],
+    faq: [
+      {
+        q: "How do I read a 4 band resistor?",
+        a: "The first two bands give two digits, the third is the multiplier and the fourth is the tolerance. Brown, black, red, gold reads 1 and 0 times 100, or 1 kΩ, at 5 percent.",
+      },
+      {
+        q: "Where do I start reading?",
+        a: "Start at the end away from the tolerance band. Gold and silver are tolerance colours, so the band nearest the edge on its own is usually the tolerance.",
+      },
+      {
+        q: "Why does the value jump to the next colour?",
+        a: "Real resistors come in standard values. The tool shows the nearest set of bands, and the value field tells you what those bands read.",
+      },
+    ],
+  },
 ];
